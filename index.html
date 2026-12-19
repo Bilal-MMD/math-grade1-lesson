@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>رياضيات الصف الأول — أكبر من وأصغر من</title>
-<meta name="claude:search" content="كتاب رياضيات تفاعلي للصف الأول يتقلب صفحة صفحة زي الكتاب الورقي. الطفل يدوس على صورة الدرس فيظهر فيديو الشرح، ويدوس على الأسئلة فتظهر في نافذة فيها عد واختيار وصح وغلط مع شخصيات كرتونية ثلاثية الأبعاد. درس أكبر من وأصغر من بقطارات المكعبات.">
+<meta name="claude:search" content="كتاب رياضيات تفاعلي للصف الأول تُقلَّب صفحاته مثل الكتاب الورقي. يضغط الطفل على صورة الدرس فيظهر فيديو الشرح، ويضغط على الأسئلة فتظهر في نافذة فيها عد واختيار وصح وغلط مع شخصيات كرتونية ثلاثية الأبعاد. درس أكبر من وأصغر من بقطارات المكعبات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -53,7 +53,7 @@ header small{display:block;font-size:14px;opacity:.8;font-weight:500}
 .hint{color:#fff;text-align:center;font-size:15px;opacity:.85;margin:0 12px 18px}
 </style>
 <div class="stage"><div class="wrap"></div></div>
-<p class="hint">قلّب الصفحات من طرف الصفحة أو بالأزرار · في صفحة الدرس دوس على العلامة الحمرا للشرح والزرقا للأسئلة</p>
+<p class="hint">قلِّبِ الصفحاتِ من طرفِ الصفحة أو بالأزرار · في صفحةِ الدرس اضغطْ على العلامةِ الحمراء للشرح، والزرقاء للأسئلة</p>
 
 <style>
 .pop{position:fixed;inset:0;background:#0b1f33cc;display:none;align-items:center;justify-content:center;padding:12px;z-index:50}
@@ -199,7 +199,7 @@ const GEN={
       {t:'count',q:`عُدّ المكعبات ${nm[col[1]]}`,n:b,c:col[1]},
       pickQ('أيُّهما أكبرُ؟',items,Math.max(a,b)),
       pickQ('أيُّهما أصغرُ؟',items,Math.min(a,b)),
-      {t:'sign',q:'اختار العلامة الصح',a,b,ans:a>b?'>':'<'}
+      {t:'sign',q:'اخترِ العلامةَ الصحيحة',a,b,ans:a>b?'>':'<'}
     ]},
   build:()=>{
     const [a,b]=two(1,10);const items=[{h:String(a),v:a},{h:String(b),v:b}];
@@ -211,15 +211,15 @@ const GEN={
       pickQ('أيُّ العددين أصغرُ؟',items,Math.min(a,b)),
       tfQ(a,b),
       tfQ(c,d),
-      {t:'sign',q:'اختار العلامة الصح',a:c,b:d,ans:c>d?'>':'<'}
+      {t:'sign',q:'اخترِ العلامةَ الصحيحة',a:c,b:d,ans:c>d?'>':'<'}
     ]}
 };
 const SETS={
-  video:{host:'farhan',hi:'يلا نتفرج على الشرح!'},
-  count:{host:'fahmana',hi:'عُدّ معايا!'},
+  video:{host:'farhan',hi:'هيّا نشاهدُ الشرح!'},
+  count:{host:'fahmana',hi:'عُدَّ معي!'},
   build:{host:'yaqzan',hi:'هيا نعمل معًا!'}
 };
-const cheer=['برافو عليك!','شاطر جدًا!','ممتاز!','إجابة صح!','أحسنت!'];
+const cheer=['أحسنتَ!','رائع!','ممتاز!','إجابةٌ صحيحة!','أنتَ بطل!'];
 const pop=document.getElementById('pop'),main=document.getElementById('main'),host=document.getElementById('host'),bubble=document.getElementById('bubble');
 let set,step,busy;
 function openPop(k){document.querySelector('.card').classList.toggle('wide',k==='video');set=SETS[k];set.steps=GEN[k]();step=0;host.src=`img/${set.host}.png`;say(set.hi);pop.classList.add('on');render();document.getElementById('closeBtn').focus()}
@@ -237,16 +237,16 @@ function react(k,done){const u=RV[k];if(!u){if(k==='good')sGood();else sBad();se
   v.src=u;box.classList.add('on');v.onended=end;setTimeout(end,k==='good'?3200:2400);
   try{v.currentTime=0;const p=v.play();p&&p.catch(()=>{v.muted=true;v.play().catch(()=>{})})}catch(e){}}
 function good(el){busy=true;anim('hop');say(cheer[Math.floor(Math.random()*cheer.length)]);const r=(el||main).getBoundingClientRect();stars(r.left+r.width/2,r.top+r.height/2);react('good',()=>{busy=false;step++;render()})}
-function bad(el){busy=true;anim('shake');say('حاول تاني، إنت تقدر!');if(el){el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),700)}react('bad',()=>{busy=false})}
+function bad(el){busy=true;anim('shake');say('حاوِلْ مرّةً أخرى، أنتَ تستطيع!');if(el){el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),700)}react('bad',()=>{busy=false})}
 function dots(){return `<div class="dots">${set.steps.map((_,i)=>`<i class="${i<step?'done':i===step?'now':''}"></i>`).join('')}</div>`}
 
 function render(){
   const s=set.steps[step];
-  if(!s){main.innerHTML=`<div class="fin"><p class="qt">أحسنت! خلّصت كل الأسئلة 🎉</p><img src="img/group.png" alt="شخصيات الكتاب"><br><button class="again" id="again">العب تاني</button></div>`;anim('hop');sGood();say('إنت بطل!');document.getElementById('again').onclick=()=>{set.steps=GEN[Object.keys(SETS).find(k=>SETS[k]===set)]();step=0;say(set.hi);render()};return}
+  if(!s){main.innerHTML=`<div class="fin"><p class="qt">أحسنتَ! أنهيتَ جميعَ الأسئلة 🎉</p><img src="img/group.png" alt="شخصيات الكتاب"><br><button class="again" id="again">العبْ مرّةً أخرى</button></div>`;anim('hop');sGood();say('أنتَ بطل!');document.getElementById('again').onclick=()=>{set.steps=GEN[Object.keys(SETS).find(k=>SETS[k]===set)]();step=0;say(set.hi);render()};return}
   if(s.t==='video'){
     main.innerHTML=`<p class="qt">شرح الدرس: أكبرُ مِن وأصغرُ مِن</p><div class="video"><video id="vx" controls playsinline preload="auto"></video><p id="vload">جارٍ تحميل الفيديو…</p></div>`;
     const vx=document.getElementById('vx'),vl=document.getElementById('vload');
-    getVid().then(u=>{vx.src=u;vl.remove();const pr=vx.play();pr&&pr.catch(()=>{})}).catch(()=>{vl.textContent='تعذّر تحميل الفيديو، حاول مرة تانية'});
+    getVid().then(u=>{vx.src=u;vl.remove();const pr=vx.play();pr&&pr.catch(()=>{})}).catch(()=>{vl.textContent='تعذّر تحميلُ الفيديو، حاوِلْ مرّةً أخرى'});
     return}
   if(s.t==='count'){
     let v='';
@@ -262,17 +262,17 @@ function render(){
     main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(busy)return;const sl=document.getElementById('slot');sl.textContent=b.dataset.v;if(b.dataset.v===s.ans){b.classList.add('right');good(sl)}else bad(b)});
     return}
   if(s.t==='tf'){
-    main.innerHTML=`${dots()}<p class="qt">صح ولا غلط؟</p><div class="cmp">${s.q}</div><div class="opts"><button class="opt" data-v="1">✔ صح</button><button class="opt" data-v="0">✘ غلط</button></div>`;
+    main.innerHTML=`${dots()}<p class="qt">صوابٌ أم خطأ؟</p><div class="cmp">${s.q}</div><div class="opts"><button class="opt" data-v="1">✔ صواب</button><button class="opt" data-v="0">✘ خطأ</button></div>`;
     main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(busy)return;if((b.dataset.v==='1')===s.ans){b.classList.add('right');good(b)}else bad(b)});
     return}
   if(s.t==='build'){
     let n=0;
-    main.innerHTML=`${dots()}<p class="qt">${s.q}</p><div class="train" id="tr" style="min-height:52px"></div><p class="counter" id="cnt">دوس على «زوّد مكعب»</p><div class="build"><button class="add" id="add">+ زوّد مكعب</button><button class="rem" id="rem">− شيل</button><button class="chk" id="chk">خلصت ✓</button></div>`;
+    main.innerHTML=`${dots()}<p class="qt">${s.q}</p><div class="train" id="tr" style="min-height:52px"></div><p class="counter" id="cnt">اضغطْ على «أضِفْ مكعّبًا»</p><div class="build"><button class="add" id="add">+ أضِفْ مكعّبًا</button><button class="rem" id="rem">− أزِلْ</button><button class="chk" id="chk">انتهيتُ ✓</button></div>`;
     const tr=document.getElementById('tr'),cnt=document.getElementById('cnt');
-    const upd=()=>{tr.innerHTML=cubes(n,'y');if(tr.lastElementChild)tr.lastElementChild.classList.add('new');cnt.textContent=n?`عندك ${n} مكعبات`:'دوس على «زوّد مكعب»'};
+    const upd=()=>{tr.innerHTML=cubes(n,'y');if(tr.lastElementChild)tr.lastElementChild.classList.add('new');cnt.textContent=n?`عددُ المكعّبات: ${n}`:'اضغطْ على «أضِفْ مكعّبًا»'};
     document.getElementById('add').onclick=()=>{if(busy||n>=12)return;n++;sTap();upd()};
     document.getElementById('rem').onclick=()=>{if(busy||!n)return;n--;sTap();upd()};
-    document.getElementById('chk').onclick=e=>{if(busy)return;if(n===s.n)good(tr);else{bad(e.target);say(n<s.n?'محتاج مكعبات أكتر!':'كده كتير، شيل شوية!')}};
+    document.getElementById('chk').onclick=e=>{if(busy)return;if(n===s.n)good(tr);else{bad(e.target);say(n<s.n?'تحتاجُ مكعّباتٍ أكثر!':'هذا كثيرٌ، أزِلْ بعضَها!')}};
     return}
 }
 }
