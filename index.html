@@ -221,7 +221,7 @@ const cheer=['برافو عليك!','شاطر جدًا!','ممتاز!','إجاب
 const pop=document.getElementById('pop'),main=document.getElementById('main'),host=document.getElementById('host'),bubble=document.getElementById('bubble');
 let set,step,busy;
 function openPop(k){document.querySelector('.card').classList.toggle('wide',k==='video');set=SETS[k];set.steps=GEN[k]();step=0;host.src=`img/${set.host}.png`;say(set.hi);pop.classList.add('on');render();document.getElementById('closeBtn').focus()}
-let vidURL=null;const getVid=()=>vidURL?Promise.resolve(vidURL):fetch('vid/explain.mp4?v=6').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>vidURL=URL.createObjectURL(b));
+let vidURL=null;const getVid=()=>vidURL?Promise.resolve(vidURL):fetch('vid/explain.mp4?v=7').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>vidURL=URL.createObjectURL(b));
 function closePop(){pop.classList.remove('on');const v=document.getElementById('vx');if(v)v.pause();document.querySelector('.card').classList.remove('wide')}
 document.getElementById('closeBtn').onclick=closePop;
 pop.addEventListener('click',e=>{if(e.target===pop)closePop()});
