@@ -344,7 +344,7 @@ function render(){
 .gend .row button{min-height:50px;padding:0 22px;border:0;border-radius:25px;font-weight:800;font-size:19px;background:#ffc53d}
 .gend .row button.alt{background:#eef3ff}
 @media (prefers-reduced-motion:reduce){.track .tr{transition:none}}
-@media(max-width:640px){.ghost{width:72px}.signs{padding-left:64px;gap:10px}.gq{padding:0 12px}}
+@media(max-width:640px){.gmenu{grid-template-columns:1fr;gap:10px;padding:12px}.gcard{flex-direction:row;text-align:start;padding:10px 14px;gap:12px}.gcard img{width:78px;height:78px;flex:none}.gcard b{font-size:20px;display:block}.gcard span{display:block;font-size:14px}.ghost{width:72px}.signs{padding-left:64px;gap:10px}.gq{padding:0 12px}}
 </style>
 <div id="gm" role="dialog" aria-modal="true" aria-label="ألعاب الدرس"><div class="gbox"><div class="gtop"><button class="gbtn" id="gBack" aria-label="رجوع">✕</button><h2 id="gTitle">ألعابُ الدرس</h2><span class="st" id="gStars"></span></div><div class="gstage" id="gStage"></div></div></div>
 <script>
@@ -366,9 +366,9 @@ function host(src){return `<img class="ghost" id="gHost" src="img/${src}.png" al
 function hostAnim(c){const h=document.getElementById('gHost');if(!h)return;h.classList.remove('hop','shake');void h.offsetWidth;h.classList.add(c)}
 function openGames(){au();clearAll();current=null;gm.classList.add('on');title.textContent='ألعابُ الدرس';setStars();
   stage.innerHTML=`<div class="gmenu">
-   <button class="gcard" data-g="race"><img src="img/fahmana.png" alt=""><b>سباقُ القطارات</b><span>اضغطِ القطارَ الأطولَ أو الأقصرَ قبل انتهاءِ الوقت</span></button>
-   <button class="gcard" data-g="balloons"><img src="img/yaqzan.png" alt=""><b>فرقعةُ البالونات</b><span>فرقِعِ البالونَ الذي عليه العددُ الأكبرُ أو الأصغر</span></button>
-   <button class="gcard" data-g="scale"><img src="img/fahman.png" alt=""><b>ميزانُ العلامات</b><span>ضعِ العلامةَ الصحيحةَ وشاهدِ الميزانَ يميل</span></button></div>`;
+   <button class="gcard" data-g="race"><img src="img/fahmana.png" alt=""><div><b>سباقُ القطارات</b><span>اضغطِ القطارَ الأطولَ أو الأقصرَ قبل انتهاءِ الوقت</span></div></button>
+   <button class="gcard" data-g="balloons"><img src="img/yaqzan.png" alt=""><div><b>فرقعةُ البالونات</b><span>فرقِعِ البالونَ الذي عليه العددُ الأكبرُ أو الأصغر</span></div></button>
+   <button class="gcard" data-g="scale"><img src="img/fahman.png" alt=""><div><b>ميزانُ العلامات</b><span>ضعِ العلامةَ الصحيحةَ وشاهدِ الميزانَ يميل</span></div></button></div>`;
   stage.querySelectorAll('.gcard').forEach(b=>b.onclick=()=>{sTap();start(b.dataset.g)})}
 function closeGames(){clearAll();gm.classList.remove('on');stage.innerHTML=''}
 document.getElementById('gBack').onclick=()=>{if(current){clearAll();openGames()}else closeGames()};
