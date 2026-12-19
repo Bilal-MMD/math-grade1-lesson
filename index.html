@@ -61,6 +61,7 @@ header small{display:block;font-size:14px;opacity:.8;font-weight:500}
 @keyframes fade{from{opacity:0}}
 .card{position:relative;width:min(860px,100%);max-height:96vh;overflow:auto;background:var(--card);border-radius:28px;box-shadow:0 20px 60px #0008;display:grid;grid-template-columns:minmax(0,1fr) 220px;animation:popin .35s cubic-bezier(.2,1.4,.4,1)}
 @keyframes popin{from{transform:scale(.6);opacity:0}}
+#react{position:absolute;inset:0;background:#ffffffee;display:none;align-items:center;justify-content:center;z-index:5;border-radius:28px}#react.on{display:flex;animation:fade .2s}#react video{width:min(580px,94%);border-radius:20px}
 .close{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:0;background:#eee;font-size:22px;font-weight:800;z-index:2}
 .main{padding:26px 24px 22px}
 .side{background:#fff;border-inline-start:3px dashed #ffe08a;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:14px;border-start-end-radius:28px;border-end-end-radius:28px}
@@ -111,6 +112,7 @@ header small{display:block;font-size:14px;opacity:.8;font-weight:500}
     <button class="close" id="closeBtn" aria-label="إغلاق">✕</button>
     <div class="main" id="main"></div>
     <div class="side"><div class="bubble" id="bubble"></div><img id="host" alt=""></div>
+    <div id="react"><video id="rv" playsinline preload="auto"></video></div>
   </div>
 </div>
 
@@ -228,8 +230,14 @@ pop.addEventListener('click',e=>{if(e.target===pop)closePop()});
 function say(t){bubble.textContent=t}
 function anim(c){host.classList.remove('hop','shake');void host.offsetWidth;host.classList.add(c)}
 function stars(x,y){for(let i=0;i<12;i++){const s=document.createElement('span');s.className='star';s.textContent='★';s.style.left=x+'px';s.style.top=y+'px';s.style.color=['#ffc53d','#22a45d','#2f6fe0','#e53935'][i%4];s.style.setProperty('--x',(Math.random()*300-150)+'px');s.style.setProperty('--y',(Math.random()*-260-40)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
-function good(el){busy=true;sGood();anim('hop');say(cheer[Math.floor(Math.random()*cheer.length)]);const r=(el||main).getBoundingClientRect();stars(r.left+r.width/2,r.top+r.height/2);setTimeout(()=>{busy=false;step++;render()},1300)}
-function bad(el){sBad();anim('shake');say('حاول تاني، إنت تقدر!');if(el){el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),700)}}
+const RV={};['good','bad'].forEach(k=>fetch(`vid/${k}.mp4?v=1`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>RV[k]=URL.createObjectURL(b)).catch(()=>{}));
+function react(k,done){const u=RV[k];if(!u){if(k==='good')sGood();else sBad();setTimeout(done,k==='good'?1300:600);return}
+  const box=document.getElementById('react'),v=document.getElementById('rv');let fin=false;
+  const end=()=>{if(fin)return;fin=true;box.classList.remove('on');v.pause();done()};
+  v.src=u;box.classList.add('on');v.onended=end;setTimeout(end,k==='good'?3200:2400);
+  try{v.currentTime=0;const p=v.play();p&&p.catch(()=>{v.muted=true;v.play().catch(()=>{})})}catch(e){}}
+function good(el){busy=true;anim('hop');say(cheer[Math.floor(Math.random()*cheer.length)]);const r=(el||main).getBoundingClientRect();stars(r.left+r.width/2,r.top+r.height/2);react('good',()=>{busy=false;step++;render()})}
+function bad(el){busy=true;anim('shake');say('حاول تاني، إنت تقدر!');if(el){el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),700)}react('bad',()=>{busy=false})}
 function dots(){return `<div class="dots">${set.steps.map((_,i)=>`<i class="${i<step?'done':i===step?'now':''}"></i>`).join('')}</div>`}
 
 function render(){
